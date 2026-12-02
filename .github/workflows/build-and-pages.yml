@@ -25,7 +25,7 @@ jobs:
       - name: Install TeX Live
         run: |
           sudo apt-get update
-          sudo apt-get install -y texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra latexmk
+          sudo apt-get install -y texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra latexmk poppler-utils
 
       - name: Build PDF
         run: |
@@ -36,7 +36,17 @@ jobs:
         run: |
           mkdir -p public
           cp OmarHassan_CV.pdf public/
-          cp index.html public/
+          # One image per PDF page, so phones can scroll the whole CV.
+          pdftoppm -png -r 180 OmarHassan_CV.pdf public/page
+          imgs=""
+          n=1
+          for f in $(ls public/page-*.png | sort -V); do
+            imgs="$imgs<img src=\"$(basename "$f")\" alt=\"CV page $n\">"
+            n=$((n+1))
+          done
+          sed -e "s|<!-- PAGES -->|$imgs|" \
+              -e "s|__UPDATED__|$(date -u +'%B %Y')|" \
+              index.html > public/index.html
 
       - name: Configure Pages
         id: pages
