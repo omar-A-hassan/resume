@@ -1,0 +1,208 @@
+% Omar Hassan --- CV (alternative template)
+% Same content as resume.tex; different typography and spacing.
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{XCharter}                 % serif body
+\usepackage[scaled=0.92]{helvet}      % sans for headings
+\usepackage{microtype}
+\usepackage[margin=0.72in,bottom=0.6in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{rule}{HTML}{C8C8C8}
+
+\hypersetup{hidelinks,pdftitle={Omar Hassan --- CV},pdfauthor={Omar Hassan}}
+\color{ink}
+\pagestyle{empty}
+\raggedright
+\setlength{\parindent}{0pt}
+
+% --- Section headings: letterspaced sans caps over a hairline rule ----------
+\titleformat{\section}
+  {\normalfont\sffamily\footnotesize\bfseries}
+  {}{0em}{\MakeUppercase}
+  [{\color{rule}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+
+% --- Entry header: role / org on the left, date right, venue line beneath ---
+% #1 organisation  #2 location  #3 role  #4 dates
+\newcommand{\entry}[4]{%
+  \begin{tabularx}{\linewidth}{@{}Xr@{}}
+    \textbf{#1} & {\color{muted}\small #4}\\[1pt]
+    \textit{#3} & {\color{muted}\small #2}\\
+  \end{tabularx}\vspace{1pt}
+}
+
+% #1 project name  #2 stack  #3 link text  #4 link url
+\newcommand{\project}[4]{%
+  \begin{tabularx}{\linewidth}{@{}Xr@{}}
+    \textbf{#1} & {\color{muted}\small\href{#4}{#3}}\\[1pt]
+    \textit{#2} & \\
+  \end{tabularx}\vspace{1pt}
+}
+
+\newlist{points}{itemize}{1}
+\setlist[points]{
+  leftmargin=1.05em, labelsep=0.5em, topsep=2pt, itemsep=2.5pt, parsep=0pt,
+  label=\textcolor{muted}{\raisebox{0.15ex}{\scriptsize$\bullet$}}
+}
+
+\newcommand{\entrysep}{\vspace{7pt}}
+
+%============================================================================
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+  {\sffamily\LARGE\bfseries Omar Hassan}\\[5pt]
+  {\small
+    \href{mailto:es-omar.hagag2027@alexu.edu.eg}{es-omar.hagag2027@alexu.edu.eg}
+    \ \textcolor{rule}{|}\ \href{https://github.com/omar-A-hassan}{github.com/omar-A-hassan}
+    \ \textcolor{rule}{|}\ \href{https://www.linkedin.com/in/omar-hassan-a0b356220}{linkedin.com/in/omar-hassan}
+    \ \textcolor{rule}{|}\ Alexandria, Egypt}
+\end{center}
+\vspace{4pt}
+
+{\small Biomedical engineering undergraduate working on \textbf{protein structure prediction}, \textbf{computational
+genomics}, and \textbf{ML systems}. Co-author of an accepted nanobody structure-prediction benchmark. Merged
+contributions to Apple CoreML Tools and Ultralytics.}
+
+% ---------- Education ----------
+\section{Education}
+\entry{Alexandria University}{Alexandria, Egypt}{B.Eng., Biomedical Engineering}{Expected May 2027}
+\entrysep
+\entry{Victory College}{Alexandria, Egypt}{IGCSE --- A-Level Mathematics (A*), A-Level Biology (A), 8 O-Levels (A*)}{2019 -- 2022}
+
+% ---------- Publications ----------
+\section{Publications}
+{\small
+M. Nabil, H. M. Ragab, \textbf{O. A. Hassan}, M. M. Awad, A. Eldenary, M. M. Mohamed, H. M. Elgohary, M. S. Mabrouk.
+\textit{Benchmarking Nanobody Structure Prediction Models with an Illustrative Antigen Docking and Epitope Recovery
+Case Study}. Accepted, Springer Nature, 2026 (open access, in production).\\
+{\color{muted}Code: \href{https://github.com/omar-A-hassan/nanobody-structure-benchmark}{github.com/omar-A-hassan/nanobody-structure-benchmark}}
+\par}
+
+% ---------- Experience ----------
+\section{Experience}
+
+\entry{Alexandria University --- Faculty of Engineering}{Alexandria, Egypt}
+      {Bioinformatics Research Intern (adv. Dr. Noha Yousri)}{Jun. 2026 -- Sep. 2026}
+\begin{points}\small
+  \item Built a GWAS and population-genetics pipeline in PLINK2 and R for a Qatari cohort of 156 people and 67,735 SNPs. It covers PCA, clustering, kinship, and heritability.
+  \item Mapped metabolite QTLs with a mixed model across 2.17M SNP--metabolite pairs, and brought genomic inflation down from $\lambda = 1.133$ to $\lambda \leq 1.02$.
+  \item Trained a Lasso classifier on a 32-metabolite diabetes signature. It reached 0.996 AUC and recovered the known markers.
+  \item Released OMX, a Python package that prepares omics tables, predicts phenotypes, explains them with SHAP, and maps metabolites to pathways.
+  \item Awarded the top-intern prize.
+\end{points}
+\entrysep
+
+\entry{Nile University --- Center for Informatics Science}{Cairo, Egypt}
+      {AI in Antibody Structure and Design Research Intern (adv. Prof. Mai S. Mabrouk)}{Jul. 2026 -- Aug. 2026}
+\begin{points}\small
+  \item Benchmarked SimpleFold, IgFold, and NanoBodyBuilder2 on 597 nanobody structures from SAbDab under one regional RMSD protocol. The work is an accepted publication.
+  \item Screened the benchmark for training overlap. The ranking reversed: the general-purpose model gave the lowest median CDR-H3 error on the 393 screened targets.
+  \item Tested whether extra sampling recovers hard loops. Only 2 of 30 difficult targets reached 2\,\AA{} across 3,200 predicted structures.
+  \item Built a training-free confidence signal from the spread of repeated flow samples. It tracks loop error, but does not separate hard targets better than loop length alone.
+\end{points}
+\entrysep
+
+\entry{Made in Alexandria (M.I.A) Robotics}{Alexandria, Egypt}{AI Engineer}{Sep. 2025 -- Sep. 2026}
+\begin{points}\small
+  \item Took \#1 on the FathomNet CLEF 2026 public leaderboard at 0.230 mAP, with a training-free detector built from Grounding DINO, DINOv3, and cosine similarity.
+  \item Cut alerts by 83.7\% and raised throughput 5.7 times on the obstacle pipeline of an assistive robot. Depth-based priority scores rank the YOLO detections.
+  \item Added a SAM 3 and EdgeTAM video backend to X-AnyLabeling (\texttt{sam3.cpp}) for fast inference on Apple Silicon.
+  \item Extended Whisper and NLLB-200 evaluation to Egyptian Arabic. Adapted the MasriSpeech benchmark and added the tasks to the LM Evaluation Harness.
+\end{points}
+\entrysep
+
+\entry{Scientific Innovation Dynamics (SID)}{Alexandria, Egypt}{Applied ML \& AI Researcher}{Jul. 2024 -- Sep. 2025}
+\begin{points}\small
+  \item Built an MFCC heart-sound classifier for phonocardiogram screening, then ported its 8,000-recording pipeline from SciPy to PyTorch. Runtime on one P100 GPU fell from 5 hours to 40 minutes.
+\end{points}
+\entrysep
+
+\entry{Esri North Africa}{Cairo, Egypt}{GIS \& Geo-AI Intern}{Jun. 2025 -- Jul. 2025}
+\begin{points}\small
+  \item Fine-tuned the PRESTO satellite foundation model to classify crops across Africa for a Zindi competition.
+  \item Built a GeoJSON and ArcGIS export path, so the predictions appear as feature layers in Esri workflows.
+\end{points}
+
+% ---------- Open source ----------
+\section{Open Source}
+
+\entry{Apple CoreML Tools \textnormal{\textit{(Python framework for ML model conversion)}}}
+      {\href{https://github.com/apple/coremltools}{github.com/apple/coremltools}}
+      {Open Source Contributor}{2025 -- 2026}
+\begin{points}\small
+  \item Fixed a crash in the \texttt{fuse\_stack\_split} graph optimization on multi-layer LSTM conversion. A mistracked squeeze-op variable caused it. \href{https://github.com/apple/coremltools/pull/2645}{(PR \#2645)}
+  \item Implemented \texttt{l1\_loss} for the PyTorch to CoreML frontend, with all reduction modes and full test coverage. \href{https://github.com/apple/coremltools/pull/2641}{(PR \#2641)}
+\end{points}
+\entrysep
+
+\entry{Kayba AI --- Agentic Context Engine (ACE)}
+      {\href{https://github.com/kayba-ai/agentic-context-engine}{github.com/kayba-ai/agentic-context-engine}}
+      {Open Source Contributor}{2026}
+\begin{points}\small
+  \item Added an optional ACE MCP server with session-scoped tools, \texttt{stdio} transport, CLI packaging, and safety guards. External clients can now use ACE through MCP. \href{https://github.com/kayba-ai/agentic-context-engine/pull/89}{(PR \#89)}
+\end{points}
+\entrysep
+
+\entry{Ultralytics \textnormal{\textit{(YOLO computer-vision framework)}}}
+      {\href{https://github.com/ultralytics/ultralytics}{github.com/ultralytics/ultralytics}}
+      {Open Source Contributor}{2026}
+\begin{points}\small
+  \item Made the ONNX Runtime CMake build respect a user-supplied \texttt{ONNXRUNTIME\_ROOT} instead of overriding it. \href{https://github.com/ultralytics/ultralytics/pull/23137}{(PR \#23137)}
+\end{points}
+
+% ---------- Projects ----------
+\section{Selected Projects}
+
+\project{HemoRL-Bench}{Nemotron-3-Nano-30B, GRPO, verifiable rewards}
+        {github.com/omar-A-hassan/HemoRL-Bench}{https://github.com/omar-A-hassan/HemoRL-Bench}
+\begin{points}\small
+  \item Built a generator of coronary blood-flow problems (fractional flow reserve). A formula checks each answer exactly, so reinforcement learning gets a reliable reward.
+  \item Trained NVIDIA Nemotron-3-Nano-30B-A3B with GRPO. Accuracy on the hardest problems, which need a six-step derivation, rose from 38.8\% to 60.0\%.
+\end{points}
+\entrysep
+
+\project{wax-ot}{Optimal transport, NumPy/POT --- published on PyPI}
+        {github.com/omar-A-hassan/wax-ot}{https://github.com/omar-A-hassan/wax-ot}
+\begin{points}\small
+  \item Reimplemented WaX (Naumann et al., \textit{IEEE TPAMI} 2026, no public code). It shows which data points and features cause a Wasserstein distance between two datasets.
+  \item Verified the port: the attributions sum exactly to the distance. Compared it with five baselines on seven UCI datasets.
+\end{points}
+\entrysep
+
+\project{MedSci Agent}{MedGemma, TxGemma, MCP, Ollama}
+        {github.com/omar-A-hassan/medsci-agent}{https://github.com/omar-A-hassan/medsci-agent}
+\begin{points}\small
+  \item Built an open-source biomedical research agent with 28 tools for drug discovery, protein analysis, omics, literature, and medical imaging, served over MCP.
+  \item Kept RDKit, BioPython, and Scanpy in a resident process. This removes a 2--5 second import cost on every tool call.
+\end{points}
+\entrysep
+
+\project{Simple Protein Agent}{Google ADK, Gemini, Apple SimpleFold}
+        {github.com/omar-A-hassan/Simple-protein-agent}{https://github.com/omar-A-hassan/Simple-protein-agent}
+\begin{points}\small
+  \item Built an agent that generates amino-acid sequences from a description in natural language, then predicts the 3D structure.
+  \item Ran ESM-3B and SimpleFold one after the other instead of together. Peak memory fell from about 24 GB to about 12 GB.
+\end{points}
+
+% ---------- Skills ----------
+\section{Skills}
+{\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \textbf{Languages} & Python, TypeScript, C, R, SQL\\[1.5pt]
+  \textbf{ML} & PyTorch, Computer Vision, ONNX Runtime, MLX, Hugging Face, GRPO/RLVR fine-tuning, MCP\\[1.5pt]
+  \textbf{Comp.\ biology} & PLINK2, GWAS/mQTL, RDKit, optimal transport (POT)\\[1.5pt]
+  \textbf{Tooling} & Docker, FastAPI, uv, pytest, Git\\
+\end{tabularx}\par}
+
+\end{document}
