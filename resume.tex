@@ -6,7 +6,7 @@
 \usepackage{XCharter}                 % serif body
 \usepackage[scaled=0.92]{helvet}      % sans for headings
 \usepackage{microtype}
-\usepackage[margin=0.72in,bottom=0.6in]{geometry}
+\usepackage[margin=0.6in,bottom=0.5in]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{xcolor}
@@ -28,7 +28,7 @@
   {\normalfont\sffamily\footnotesize\bfseries}
   {}{0em}{\MakeUppercase}
   [{\color{rule}\titlerule[0.4pt]}]
-\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
 % --- Entry header: role / org on the left, date right, venue line beneath ---
 % #1 organisation  #2 location  #3 role  #4 dates
@@ -49,11 +49,11 @@
 
 \newlist{points}{itemize}{1}
 \setlist[points]{
-  leftmargin=1.05em, labelsep=0.5em, topsep=2pt, itemsep=2.5pt, parsep=0pt,
+  leftmargin=1.05em, labelsep=0.5em, topsep=2pt, itemsep=1pt, parsep=0pt,
   label=\textcolor{muted}{\raisebox{0.15ex}{\scriptsize$\bullet$}}
 }
 
-\newcommand{\entrysep}{\vspace{7pt}}
+\newcommand{\entrysep}{\vspace{4pt}}
 
 %============================================================================
 \begin{document}
@@ -88,8 +88,28 @@ Case Study}. Accepted, \textit{Scientific Reports} (Springer Nature), 2026.\\
 {\color{muted}Code: \href{https://github.com/omar-A-hassan/nanobody-structure-benchmark}{github.com/omar-A-hassan/nanobody-structure-benchmark}}
 \par}
 
+% ---------- Awards ----------
+\section{Awards}
+\entry{1st Place, 8th Egyptian Bioinformatics Workshop Hackathon}{Nile University, Egypt}
+      {Sequencing-error detection in 16S rRNA reads, 41 teams on the final leaderboard}{Dec. 2026}
+\begin{points}\small
+  \item We placed first on the final private leaderboard with an F1 of 0.964.
+  \item We designed a training-free method that rebuilds the reference strains from the reads themselves, reaching 0.94 F1 on the public leaderboard.
+\end{points}
+\vspace{3pt}
+{\small \textbf{Top Intern Prize}, bioinformatics research internship, Alexandria University \hfill {\color{muted}2026}\par}
+
 % ---------- Experience ----------
 \section{Experience}
+
+\entry{Pennsylvania State University, Harrisburg}{Remote}
+      {Student Researcher (adv. Prof. Ola Hamada Rashwan)}{Oct. 2026 -- Present}
+\begin{points}\small
+  \item Building DeepBasin, a Python package that measures pore-opening area in electron microscope (SEM) images of electrochemically etched surfaces. It needs no hand-labelled masks.
+  \item Designed a stress test with 16 simulated imaging changes, such as blur, noise, and contrast. It checks whether a measured difference comes from the surface or from the microscope.
+  \item Now relating pore structure to etching time and acid concentration across 234 calibrated images.
+\end{points}
+\entrysep
 
 \entry{Alexandria University --- Faculty of Engineering}{Alexandria, Egypt}
       {Bioinformatics Research Intern (adv. Dr. Noha Yousri)}{Jun. 2026 -- Sep. 2026}
@@ -98,7 +118,6 @@ Case Study}. Accepted, \textit{Scientific Reports} (Springer Nature), 2026.\\
   \item Mapped metabolite QTLs with a mixed model across 2.17M SNP--metabolite pairs, and brought genomic inflation down from $\lambda = 1.133$ to $\lambda \leq 1.02$.
   \item Trained a Lasso classifier on a 32-metabolite diabetes signature. It reached 0.996 AUC and recovered the known markers.
   \item Released OMX, a Python package that prepares omics tables, predicts phenotypes, explains them with SHAP, and maps metabolites to pathways.
-  \item Awarded the top-intern prize.
 \end{points}
 \entrysep
 
@@ -114,7 +133,6 @@ Case Study}. Accepted, \textit{Scientific Reports} (Springer Nature), 2026.\\
 
 \entry{Made in Alexandria (M.I.A) Robotics}{Alexandria, Egypt}{AI Engineer}{Sep. 2025 -- Sep. 2026}
 \begin{points}\small
-  \item Took \#1 on the FathomNet CLEF 2026 public leaderboard at 0.230 mAP, with a training-free detector built from Grounding DINO, DINOv3, and cosine similarity.
   \item Cut alerts by 83.7\% and raised throughput 5.7 times on the obstacle pipeline of an assistive robot. Depth-based priority scores rank the YOLO detections.
   \item Added a SAM 3 and EdgeTAM video backend to X-AnyLabeling (\texttt{sam3.cpp}) for fast inference on Apple Silicon.
   \item Extended Whisper and NLLB-200 evaluation to Egyptian Arabic. Adapted the MasriSpeech benchmark and added the tasks to the LM Evaluation Harness.
